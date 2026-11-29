@@ -78,6 +78,23 @@
   ("<C-wheel-up>" . text-scale-increase)
   ("<C-wheel-down>" . text-scale-decrease))
 
+;; j on the last line keeps scrolling the view, one line per press, until the
+;; last line reaches the middle of the window
+(defun my/evil-next-line-past-eob (fn &rest args)
+  (condition-case err
+      (apply fn args)
+    (end-of-buffer
+     (if (evil-operator-state-p)
+         (signal (car err) (cdr err))
+       (let ((room (- (count-screen-lines (window-start) (line-beginning-position))
+                      (/ (window-body-height) 2))))
+         (when (> room 0)
+           (scroll-up (min room (or (car args) 1)))))))))
+(with-eval-after-load 'evil
+  (advice-add 'evil-next-line :around #'my/evil-next-line-past-eob))
+(setq evil-move-beyond-eol t)
+
+
 ;; evil
 (use-package evil
   :init
@@ -106,6 +123,8 @@
 
   (:map evil-insert-state-map
         ("C-SPC" . completion-at-point)
+        ("C-a" . move-beginning-of-line)
+        ("C-e" . move-end-of-line)
         ("TAB" . tab-to-tab-stop)
         ("<backtab>" . unindent-region-or-line)))
 
@@ -754,6 +773,10 @@
   :init
   (global-eldoc-mode))
 
+;; show help-echo text (e.g. SLY compiler notes) in the echo area when the cursor idles on it
+(setq help-at-pt-display-when-idle t)
+(help-at-pt-set-timer)
+
 (use-package transient
   :custom
   (transient-default-level 5)
@@ -860,6 +883,10 @@
     (evil-define-key 'insert sly-mrepl-mode-map
       (kbd "RET") #'sly-mrepl-return
       (kbd "<return>") #'sly-mrepl-return)
+    ;; up/down arrows recall REPL input history, like a shell
+    (evil-define-key '(normal insert) sly-mrepl-mode-map
+      (kbd "<up>")   #'sly-mrepl-previous-input-or-button
+      (kbd "<down>") #'sly-mrepl-next-input-or-button)
     (evil-normalize-keymaps))
 
   (defun my/sly-goto-definition ()
