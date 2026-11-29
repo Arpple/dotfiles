@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# play files in the running mpv instead of opening a new window
+sock="${XDG_RUNTIME_DIR:-/tmp}/mpv-single.sock"
+
+opts=() files=() dashdash=0
+for a in "$@"; do
+    if (( !dashdash )) && [[ $a == -- ]]; then dashdash=1
+    elif (( !dashdash )) && [[ $a == -* ]]; then opts+=("$a")
+    else
+        [[ -e $a ]] && a=$(realpath -- "$a")
+        files+=("$a")
+    fi
+done
+
+if socat -u OPEN:/dev/null "UNIX-CONNECT:$sock" 2>/dev/null; then
+    (( ${#files[@]} )) || exit 0
+    python3 -c '
+import json, sys
+for i, f in enumerate(sys.argv[1:]):
+    print(json.dumps({"command": ["loadfile", f, "append" if i else "replace"]}))
+' "${files[@]}" | socat - "UNIX-CONNECT:$sock" >/dev/null
+    exit
+fi
+
+exec mpv --input-ipc-server="$sock" "${opts[@]}" -- "${files[@]}"

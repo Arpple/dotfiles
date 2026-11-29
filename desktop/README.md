@@ -64,7 +64,15 @@ UUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX  /mnt/data  ntfs-3g  defaults,uid=1000
 ```
 
 # Video
-install vlc and plugin
+## mpv
+install and link config (auto-selects subtitle by track title, see `mpv/script-opts/sub_title.conf`)
 ```sh
-yay -S vlc vlc-plugins-all
+yay -S mpv
+ln -s "$PWD/mpv" ~/.config/mpv
+```
+
+single instance: opening a new video plays it in the running mpv instead of a new window (needs `socat`)
+```sh
+ln -s "$PWD/mpv/mpv-single" ~/.local/bin/mpv-single
+sed 's|^Exec=mpv |Exec=mpv-single |' /usr/share/applications/mpv.desktop > ~/.local/share/applications/mpv.desktop
 ```
