@@ -1,52 +1,35 @@
---
--- Built with,
---
---        ,gggg,
---       d8" "8I                         ,dPYb,
---       88  ,dP                         IP'`Yb
---    8888888P"                          I8  8I
---       88                              I8  8'
---       88        gg      gg    ,g,     I8 dPgg,
---  ,aa,_88        I8      8I   ,8'8,    I8dP" "8I
--- dP" "88P        I8,    ,8I  ,8'  Yb   I8P    I8
--- Yb,_,d88b,,_   ,d8b,  ,d8b,,8'_   8) ,d8     I8,
---  "Y8P"  "Y888888P'"Y88P"`Y8P' "YY8P8P88P     `Y8
---
-
 local lush = require('lush')
 local hsl = lush.hsl
 
 -- Base colors
-local text = hsl(0, 0, 100)           -- #ffffff
-local background = hsl(0, 0, 10)      -- #111111
-local background2 = hsl(0, 0, 13)     -- #222222
-local background3 = hsl(0, 0, 20)     -- #333333
-local background4 = hsl(0, 0, 27)     -- #444444
+local text = hsl(0, 0, 100)
+local background = hsl(0, 0, 10)
+local background2 = hsl(0, 0, 13)
+local background3 = hsl(0, 0, 20)
+local background4 = hsl(0, 0, 27)
 
 -- Accent colors
-local red = hsl(0, 100, 60)           -- #ee1111 (not 40)
-local orange = hsl(24, 99, 56)        -- #fd971f
-local yellow = hsl(54, 78, 68)        -- #e6db74
-local green = hsl(86, 100, 59)        -- #a6ff2e
-local teal = hsl(180, 100, 50)        -- #00ffff (cyan)
-local purple = hsl(300, 100, 40)      -- #cc00cc
+local red = hsl(0, 100, 60)
+local orange = hsl(24, 99, 56)
+local yellow = hsl(54, 78, 68)
+local green = hsl(86, 100, 59)
+local teal = hsl(180, 100, 50)
+local purple = hsl(300, 100, 40)
 local brightYellow = hsl(60, 100, 50)
 local mint = hsl(161, 81, 57)
 
 local lightOrange = hsl(24, 100, 93)
 local lightGreen = hsl(86, 100, 93)
 local lightMint = hsl(161, 100, 93)
-local pink = hsl(300, 100, 80)         -- #f5c2e7
+local pink = hsl(300, 100, 80)
 
 -- Gray scale
-local gray1 = hsl(225, 10, 40)        -- #6c7086
-local gray2 = hsl(227, 12, 56)        -- #7f849c
-local gray3 = hsl(228, 15, 65)        -- #9399b2
-local gray4 = hsl(230, 19, 74)        -- #bac2de
-local gray5 = hsl(231, 24, 81)        -- #c8ccd4
+local gray1 = hsl(225, 10, 40)
+local gray2 = hsl(227, 12, 56)
+local gray3 = hsl(228, 15, 65)
+local gray4 = hsl(230, 19, 74)
+local gray5 = hsl(231, 24, 81)
 
--- LSP/Linters mistakenly show `undefined global` errors in the spec, they may
--- support an annotation like the following. Consult your server documentation.
 ---@diagnostic disable: undefined-global
 local theme = lush(function(injected_functions)
   local sym = injected_functions.sym
@@ -54,50 +37,50 @@ local theme = lush(function(injected_functions)
     Normal { bg = background, fg = text },
     Cursor { fg = Normal.fg.darken(50), bg=Normal.bg.darken(50) },
 
-    ColorColumn    { bg = background3 }, -- Columns set with 'colorcolumn'
-    Conceal        { fg = gray2 }, -- Placeholder characters substituted for concealed text (see 'conceallevel')
-    CursorIM       { fg = background, bg = hsl(225, 17, 69) }, -- Like Cursor, but used when in IME mode |CursorIM|
-    CursorColumn   { bg = background2 }, -- Screen-column at the cursor, when 'cursorcolumn' is set.
-    CursorLine     { bg = hsl(0, 0, 15) }, -- Screen-line at the cursor, when 'cursorline' is set. Low-priority if foreground (ctermfg OR guifg) is not set.
-    Directory      { Normal }, -- Directory names (and other special names in listings)
-    ErrorMsg       { fg = red, gui = "bold,italic" }, -- Error messages on the command line
-    VertSplit      { fg = background3, bg = background }, -- Column separating vertically split windows
-    LineNr         { fg = background4 }, -- Line number for ":number" and ":#" commands, and when 'number' or 'relativenumber' option is set.
-    LineNrAbove    { LineNr }, -- Line number for when the 'relativenumber' option is set, above the cursor line
-    LineNrBelow    { LineNr }, -- Line number for when the 'relativenumber' option is set, below the cursor line
-    CursorLineNr   { fg = gray5 }, -- Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line.
-    ModeMsg        { fg = text, gui = "bold" }, -- 'showmode' message (e.g., "-- INSERT -- ")
-    MoreMsg        { fg = teal }, -- |more-prompt|
-    NormalFloat    { fg = text, bg = background2 }, -- Normal text in floating windows.
-    FloatBorder    { fg = gray1, bg = background2 }, -- Border of floating windows.
-    FloatTitle     { fg = Normal.fg }, -- Title of floating windows.
-    NormalNC       { fg = text, bg = background }, -- normal text in non-current windows
-    Question       { fg = teal }, -- |hit-enter| prompt and yes/no questions
-    Search         { bg = green.darken(70) }, -- Last search pattern highlighting (see 'hlsearch'). Also used for similar items that need to stand out.
-    SpellBad       { gui="undercurl", sp = red }, -- Word that is not recognized by the spellchecker. |spell| Combined with the highlighting used otherwise.
-    StatusLine     { fg = text, bg = background2 }, -- Status line of current window
-    StatusLineNC   { fg = background4, bg = background2 }, -- Status lines of not-current windows. Note: If this is equal to "StatusLine" Vim will use "^^^" in the status line of the current window.
-    Title          { fg = teal, gui = "bold" }, -- Titles for output from ":set all", ":autocmd" etc.
-    Visual         { gui = "bold", bg = background4 }, -- Visual mode selection
-    VisualNOS      { gui = "bold", bg = background4 }, -- Visual mode selection when vim is "Not Owning the Selection".
-    Whitespace     { fg = Normal.fg.darken(50) }, -- "nbsp", "space", "tab" and "trail" in 'listchars'
+    ColorColumn    { bg = background3 },
+    Conceal        { fg = gray2 },
+    CursorIM       { fg = background, bg = hsl(225, 17, 69) },
+    CursorColumn   { bg = background2 },
+    CursorLine     { bg = hsl(0, 0, 15) },
+    Directory      { Normal },
+    ErrorMsg       { fg = red, gui = "bold,italic" },
+    VertSplit      { fg = background3, bg = background },
+    LineNr         { fg = background4 },
+    LineNrAbove    { LineNr },
+    LineNrBelow    { LineNr },
+    CursorLineNr   { fg = gray5 },
+    ModeMsg        { fg = text, gui = "bold" },
+    MoreMsg        { fg = teal },
+    NormalFloat    { fg = text, bg = background2 },
+    FloatBorder    { fg = gray1, bg = background2 },
+    FloatTitle     { fg = Normal.fg },
+    NormalNC       { fg = text, bg = background },
+    Question       { fg = teal },
+    Search         { bg = green.darken(70) },
+    SpellBad       { gui="undercurl", sp = red },
+    StatusLine     { fg = text, bg = background2 },
+    StatusLineNC   { fg = background4, bg = background2 },
+    Title          { fg = teal, gui = "bold" },
+    Visual         { gui = "bold", bg = background4 },
+    VisualNOS      { gui = "bold", bg = background4 },
+    Whitespace     { fg = Normal.fg.darken(50) },
 
-    Comment        { fg = brightYellow }, -- Any comment
-    Constant       { fg = purple }, -- (*) Any constant
-    String         { fg = yellow }, --   A string constant: "this is a string"
-    Character      { fg = teal }, --   A character constant: 'c', '\n'
-    Number         { fg = purple }, --   A number constant: 234, 0xff
-    Identifier     { fg = text }, -- (*) Any variable name
-    Function       { fg = text }, --   Function name (also: methods for classes)
-    Operator       { fg = text }, --   "sizeof", "+", "*", etc.
-    Keyword        { fg = red }, --   any other keyword
-    Include        { Keyword }, --   Preprocessor #include
-    Type           { fg = teal, gui = "bold" }, -- (*) int, long, char, etc.
-    Special        {}, -- (*) Any special symbol
-    Delimiter      { fg = Normal.fg.darken(50) }, --   Character that needs attention
+    Comment        { fg = brightYellow },
+    Constant       { fg = purple },
+    String         { fg = yellow },
+    Character      { fg = teal },
+    Number         { fg = purple },
+    Identifier     { fg = text },
+    Function       { fg = text },
+    Operator       { fg = text },
+    Keyword        { fg = red },
+    Include        { Keyword },
+    Type           { fg = teal, gui = "bold" },
+    Special        {},
+    Delimiter      { fg = Normal.fg.darken(50) },
 
-    DiagnosticUnderlineError   { gui = "underline", sp = red } , -- Used to underline "Error" diagnostics.
-    DiagnosticUnderlineWarn    { gui = "underline", sp = brightYellow } , -- Used to underline "Warn" diagnostics.
+    DiagnosticUnderlineError   { gui = "underline", sp = red },
+    DiagnosticUnderlineWarn    { gui = "underline", sp = brightYellow },
     DiagnosticUnnecessary { DiagnosticUnderlineWarn },
 
     BufferLineCloseButton { fg = Normal.fg },
@@ -118,7 +101,7 @@ local theme = lush(function(injected_functions)
     BufferLineTruncMarker { fg = Normal.fg },
     BufferLineTabSelected { bg = background4, gui = "" },
 
-    -- Tree-Sitter syntax groups.
+    -- tree-sitter
     sym"@constant" { Identifier },
     sym"@string" { String },
     sym"@function" { Function },

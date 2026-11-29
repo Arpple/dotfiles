@@ -1,7 +1,4 @@
-# start X at login
 set fish_greeting
-set -xg PATH ~/.config/emacs/bin $PATH
-set -xg PATH ~/.emacs.d/bin $PATH
 set -xg PATH ~/.dotnet/tools $PATH
 set -xg PATH ~/bin $PATH
 starship init fish | source

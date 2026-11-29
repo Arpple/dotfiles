@@ -80,7 +80,7 @@ yay -S spice-vdagent qemu-guest-agent
 
 you may need to edit service file before you can enable it, run
 ``` sh
-sudo systemctl edit spice-vdagnetd
+sudo systemctl edit spice-vdagentd
 ```
 
 add this
@@ -156,8 +156,7 @@ echo "$(date): Resized display" >> /tmp/resize.log
 
 may need to edit
 - `DISPLAY=:0` based on your `echo $DISPLAY`
-- `XAUTHORITY` path based on your username
-- `--output Virtual-1` based on our video output from `xrandr`
+- `XAUTHORITY` path based on your user id and display manager
 
 give execute permission and test it manually
 
@@ -169,11 +168,11 @@ sudo chmod +x /usr/local/bin/x-resize
 ### Create udev rule
 then create event rule for udev at `/etc/udev/rules.d/50-x-resize.rules`
 ``` 
-SUBSYSTEM=="drm", ACTION=="change", KERNEL="card1", RUN+="/usr/local/bin/x-resize"
+SUBSYSTEM=="drm", ACTION=="change", KERNEL=="card1", RUN+="/usr/local/bin/x-resize"
 ```
 
 may need to edit
-- `KERNEL="card1"` based on your device
+- `KERNEL=="card1"` based on your device
 
 ### Test resize
 try it

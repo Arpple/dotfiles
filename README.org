@@ -7,9 +7,9 @@ my personal config
 
 ** Arch Setup
 run install command
-```bash
+#+begin_src sh
 archinstall
-```
+#+end_src
 
 *** Partition
 sometimes archinstall fail to wipe old data and install on top of old drive.
@@ -38,7 +38,7 @@ use ~cfdisk~ to delete old partition before running archinstall
 - Profile: KDE Plasma (meta)
 - Additional Package: git base-devel vim alacritty
 - NetworkManager, Bluetooth
-- additioan fonts
+- additional fonts
 
 ** Install AUR
 #+begin_src sh
@@ -58,14 +58,15 @@ chsh -s (which fish)
 yay -S emacs-wayland
 rm -rf ~/.emacs.d
 touch ~/.emacs-local.el
-ln -s "$PWD/emacs" "~/.config/emacs"
+ln -s "$PWD/emacs" ~/.config/emacs
 #+end_src
 
-** Install fisher
+** Install nix
 #+begin_src bash
 sh <(curl -L https://nixos.org/nix/install) --no-daemon
 #+end_src
 
+** Install fisher
 #+begin_src fish
 curl -sL https://git.io/fisher | source && fisher install jorgebucaran/fisher
 #+end_src
@@ -73,8 +74,7 @@ curl -sL https://git.io/fisher | source && fisher install jorgebucaran/fisher
 ** Install docker
 after install from package
 #+begin_src fish
-sudo systemctl enable service.docker
-sudo systemctl start service.docker
+sudo systemctl enable --now docker.service
 sudo usermod -aG docker $USER
 sudo chmod 666 /var/run/docker.sock
 #+end_src
