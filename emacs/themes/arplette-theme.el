@@ -19,13 +19,13 @@
 	(c-green "#a4ff2e")
 	(c-green-light "#ccffcc")
 	(c-green-dark "#345500")
-	(c-yellow "khaki")
-	(c-bright-yellow "yellow")
+	(c-yellow "khaki") ;; #f0e68c
+	(c-bright-yellow "yellow") ;; #ffff00
 	(c-orange "#ff781f")
 	(c-orange-light "#ffddcc")
 	(c-purple "#cc00cc")
 	(c-purple-light "#ffbbff")
-	(c-cyan "cyan1")
+	(c-cyan "cyan1") ;; #00ffff
 	(c-mint "#66efc4")
 	(c-mint-bg "#052f21")
 	)

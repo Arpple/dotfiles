@@ -2,33 +2,33 @@ local lush = require('lush')
 local hsl = lush.hsl
 
 -- Base colors
-local text = hsl(0, 0, 100)
-local background = hsl(0, 0, 10)
-local background2 = hsl(0, 0, 13)
-local background3 = hsl(0, 0, 20)
-local background4 = hsl(0, 0, 27)
+local text = hsl("#ffffff")
+local background = hsl("#111111")
+local background2 = hsl("#222222")
+local background3 = hsl("#333333")
+local background4 = hsl("#444444")
 
 -- Accent colors
-local red = hsl(0, 100, 60)
-local orange = hsl(24, 99, 56)
-local yellow = hsl(54, 78, 68)
-local green = hsl(86, 100, 59)
-local teal = hsl(180, 100, 50)
-local purple = hsl(300, 100, 40)
-local brightYellow = hsl(60, 100, 50)
-local mint = hsl(161, 81, 57)
+local red = hsl("#ff3333")
+local orange = hsl("#ff781f")
+local yellow = hsl("#f0e68c")
+local green = hsl("#a4ff2e")
+local teal = hsl("#00ffff")
+local purple = hsl("#cc00cc")
+local brightYellow = hsl("#ffff00")
+local mint = hsl("#66efc4")
 
-local lightOrange = hsl(24, 100, 93)
-local lightGreen = hsl(86, 100, 93)
-local lightMint = hsl(161, 100, 93)
-local pink = hsl(300, 100, 80)
+local lightOrange = hsl("#ffddcc")
+local lightGreen = hsl("#ccffcc")
+local lightMint = hsl("#dbfff4")
+local pink = hsl("#ffbbff")
 
 -- Gray scale
-local gray1 = hsl(225, 10, 40)
-local gray2 = hsl(227, 12, 56)
-local gray3 = hsl(228, 15, 65)
-local gray4 = hsl(230, 19, 74)
-local gray5 = hsl(231, 24, 81)
+local gray1 = hsl("#5c6170")
+local gray2 = hsl("#81879c")
+local gray3 = hsl("#989eb3")
+local gray4 = hsl("#b0b4c9")
+local gray5 = hsl("#c3c6da")
 
 ---@diagnostic disable: undefined-global
 local theme = lush(function(injected_functions)
@@ -41,7 +41,7 @@ local theme = lush(function(injected_functions)
     Conceal        { fg = gray2 },
     CursorIM       { fg = background, bg = hsl(225, 17, 69) },
     CursorColumn   { bg = background2 },
-    CursorLine     { bg = hsl(0, 0, 15) },
+    CursorLine     { bg = background2 },
     Directory      { Normal },
     ErrorMsg       { fg = red, gui = "bold,italic" },
     VertSplit      { fg = background3, bg = background },
