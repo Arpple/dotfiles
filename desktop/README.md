@@ -38,6 +38,25 @@ yay -S easyeffects libdeep_filter_ladspa-bin
 
 add `Echo Canceller` and `Deep Noise Remover`. always use `Easy Effect Source` as input insted of mic directly
 
+## Bluetooth Headphone Mode
+force bluetooth headphones to always use A2DP (high quality headphone mode) and never switch to HSP/HFP headset mode. this disables bluetooth microphones (remove the `bluez5.roles` line to bring them back). see `wireplumber/wireplumber.conf.d/51-bluez-no-headset.conf`
+
+link config and restart wireplumber
+```sh
+ln -s "$PWD/wireplumber" ~/.config/wireplumber
+systemctl --user restart wireplumber
+```
+
+restart disconnects bluetooth devices, reconnect them after
+```sh
+bluetoothctl connect <MAC>
+```
+
+check active profile is `a2dp-sink`
+```sh
+pactl list cards | grep -A30 bluez_card | grep 'Active Profile'
+```
+
 
 # Mount Share HDD
 to auto mount HDD shared with Windows
