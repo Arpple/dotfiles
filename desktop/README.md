@@ -15,17 +15,25 @@ rofi -show drun -theme Monokai -icon-theme "Tela-circle" -show-icons
 
 
 # KWallet
-wallet use to store secret and password. to stop it from asking every times.
+store secrets (google token, chrome, discord). don't disable it, apps silently fail to save secrets.
 
-install wallet manager
 ```sh
 yay -S kwalletmanager
+kwriteconfig6 --file kwalletrc --group Wallet --key Enabled true
 ```
 
-- Open System Settings and type KWallet or Wallet into the search bar.
-- Go to Wallet Preferences.
-- Uncheck the box labeled "Enable the KDE wallet subsystem".
-- Click Apply
+no password prompt with autologin: KWalletManager > `kdewallet` > `Change Password...` > leave empty (stored unencrypted). forgot password: delete it, create new `kdewallet` (Blowfish) with empty password.
+
+# Calendar
+google calendar in panel clock, add events with merkuro (widget is view only)
+
+```sh
+yay -S kdepim-runtime kdepim-addons merkuro
+systemctl --user restart plasma-plasmashell
+```
+
+- Merkuro: `Settings > Calendar Sources > Add > Google Groupware`, sign in (needs KWallet). if Add event does nothing, account isn't configured
+- each clock: `Configure Digital Clock > Calendar`, tick `Calendar Events`, then tick google calendar in `Calendar Events` page
 
 # Sound 
 
